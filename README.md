@@ -3,9 +3,9 @@
 An offline-first native Android app (Kotlin, Jetpack Compose, Material 3) for turning photos or backdrops into Instagram-ready posts, stories, and reels with transparent overlays, multi-layer styled text, bundled OFL Google Fonts, color tools, and pixel-accurate WYSIWYG export.
 
 ## Key Features
-- **Photo & Backdrops**: Android Photo Picker (`PickVisualMedia`, no storage permission required), optional camera capture, center-crop pinch-to-zoom and drag-to-pan framing, plus built-in gradient and solid backdrops.
-- **Overlays**: None / Black / White overlay modes, live `0–100%` opacity slider (defaults to Black 75%), and optional top-to-bottom gradient fade.
-- **Multi-Layer Text**: Add, duplicate, reorder, and delete multiple text layers; drag, pinch-scale, and two-finger rotate; double-tap to edit inline; per-layer alignment, uppercase toggle, size, letter spacing, line height, opacity, and effects (Shadow, Outline, Highlight Pill, Neon Glow).
+- **Photo & Backdrops**: Android Photo Picker (`PickVisualMedia`, no storage permission required), direct **Share to PostCraft** from Gallery/Photos (`ACTION_SEND`), optional camera capture, center-crop pinch-to-zoom and drag-to-pan framing, plus built-in gradient and solid backdrops.
+- **Overlays**: None / Black / White / Custom Color overlay modes, live `0–100%` opacity slider (defaults to Black 75%), and optional top-to-bottom gradient fade.
+- **Multi-Layer Text**: Add, duplicate, reorder, and delete multiple text layers; drag, pinch-scale, and two-finger rotate with Instagram-style snap grid & haptic ticks; double-tap to edit inline; per-layer alignment, uppercase toggle, size, letter spacing, line height, opacity, and effects (Shadow, Outline, Highlight Pill, Neon Glow).
 - **Instagram-Style Font Strip**: Horizontal scrollable font picker previewing each style in its own bundled OFL typeface (`FontCatalog.kt`).
 - **Color Tools**: Quick swatches, recent colors, custom HSV + Hex color picker, and live canvas eyedropper sampler.
 - **Aspect Ratios & Safe Zones**: Instant switching between `9:16` (`1080×1920`), `4:5` (`1080×1350`), `1:1` (`1080×1080`), `3:4` (`1080×1440`), and `1.91:1` (`1080×566`) with non-exported Story/Reel safe-zone guides.
@@ -56,3 +56,5 @@ All bundled fonts live in `app/src/main/res/font/` and are licensed under the **
 | Neon | Tilt Neon (Regular) | `tilt_neon_regular.ttf` | SIL Open Font License 1.1 |
 | Editorial | Playfair Display (Italic) | `playfair_display_italic.ttf` | SIL Open Font License 1.1 |
 | Handwritten | Caveat (Bold, wght 700) | `caveat_bold.ttf` | SIL Open Font License 1.1 |
+| Dot | Doto (Bold, wght 700) | `doto_bold.ttf` | SIL Open Font License 1.1 |
+| Pixel Dot | DotGothic16 (Regular) | `dotgothic16_regular.ttf` | SIL Open Font License 1.1 |

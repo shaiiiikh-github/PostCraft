@@ -11,4 +11,5 @@
 .cxx
 *.jks
 *.keystore
+keystore.properties
 commit_and_push.ps1
