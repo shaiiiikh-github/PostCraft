@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">PostCraft</string>
+    <string name="tagline">Offline studio for Instagram posts, stories &amp; reels</string>
+
+    <!-- Start screen -->
+    <string name="start_choose_photo">Choose a photo</string>
+    <string name="start_take_photo">Take a photo</string>
+    <string name="start_sample_demo">Try sample demo canvas</string>
+    <string name="start_solid_gradient">Start with gradient backdrop</string>
+    <string name="start_offline_badge" tools:ignore="PluralsCandidate">100% offline • No account required</string>
+    <string name="start_demo_preview_quote">"QUIET WORK\nIN DARKNESS\nSHINES IN\nDAYLIGHT."</string>
+
+    <!-- Top bar & navigation -->
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_undo">Undo</string>
+    <string name="cd_redo">Redo</string>
+    <string name="cd_safe_zone">Toggle story safe zone guide</string>
+    <string name="action_export">Export</string>
+    <string name="ratio_button_cd">Select aspect ratio</string>
+
+    <!-- Tool tabs -->
+    <string name="tab_photo">Photo</string>
+    <string name="tab_overlay">Overlay</string>
+    <string name="tab_text">Text</string>
+    <string name="tab_font">Font</string>
+    <string name="tab_color">Color</string>
+    <string name="tab_ratio">Ratio</string>
+
+    <!-- Photo & ratio panels -->
+    <string name="photo_pick_gallery">Gallery</string>
+    <string name="photo_take_camera">Camera</string>
+    <string name="cd_reset_photo_crop">Reset photo zoom and position</string>
+    <string name="photo_gesture_hint">Pinch to zoom and drag to reframe inside the canvas</string>
+    <string name="photo_backdrops_label">Or choose a backdrop</string>
+    <string name="cd_backdrop_swatch">Select backdrop color</string>
+    <string name="safe_zone_title">Story &amp; Reel safe zone guide</string>
+    <string name="safe_zone_subtitle">Preview areas covered by Instagram UI (excluded from export)</string>
+
+    <!-- Overlay panel -->
+    <string name="overlay_mode_none">None</string>
+    <string name="overlay_mode_black">Black</string>
+    <string name="overlay_mode_white">White</string>
+    <string name="overlay_mode_color">Color</string>
+    <string name="overlay_color_label">Tint color</string>
+    <string name="overlay_picker_title">Custom overlay color</string>
+    <string name="cd_overlay_custom_color">Pick custom overlay color</string>
+    <string name="overlay_opacity_label">Opacity</string>
+    <string name="overlay_gradient_fade">Top-to-bottom fade</string>
+    <string name="overlay_gradient_fade_subtitle">Soft gradient from top edge down</string>
+
+    <!-- Text panel & inline editing -->
+    <string name="action_cancel">Cancel</string>
+    <string name="action_done">Done</string>
+    <string name="text_edit_hint">Edit text</string>
+    <string name="text_add_layer">Add text</string>
+    <string name="text_edit_button">Edit</string>
+    <string name="text_default_content">\"YOUR QUOTE HERE\"</string>
+    <string name="text_empty_hint">Tap Add text to place a styled text layer on the canvas.</string>
+    <string name="cd_duplicate_layer">Duplicate selected layer</string>
+    <string name="cd_delete_layer">Delete selected layer</string>
+    <string name="cd_bring_front">Bring layer to front</string>
+    <string name="cd_align_left">Align left</string>
+    <string name="cd_align_center">Align center</string>
+    <string name="cd_align_right">Align right</string>
+    <string name="text_uppercase_toggle">AA</string>
+    <string name="text_size_label">Size</string>
+    <string name="text_letter_spacing_label">Letter spacing</string>
+    <string name="text_line_height_label">Line height</string>
+    <string name="text_opacity_label">Opacity</string>
+
+    <!-- Font panel -->
+    <string name="font_select_layer_hint">Select or add a text layer to change its font.</string>
+
+    <!-- Text effects -->
+    <string name="effect_none">Plain</string>
+    <string name="effect_shadow">Shadow</string>
+    <string name="effect_outline">Outline</string>
+    <string name="effect_pill">Highlight</string>
+    <string name="effect_neon">Neon</string>
+
+    <!-- Color panel & eyedropper -->
+    <string name="color_select_layer_hint">Select or add a text layer to choose its color.</string>
+    <string name="color_eyedropper">Eyedropper</string>
+    <string name="color_eyedropper_active">Sampling…</string>
+    <string name="color_custom_hsv">HSV / Hex</string>
+    <string name="color_recent_label">Recently used</string>
+    <string name="color_picker_title">Custom text color</string>
+    <string name="color_hex_label">Hex (#RRGGBB)</string>
+    <string name="cd_color_swatch">Color swatch %1$s</string>
+    <string name="eyedropper_hint">Drag on canvas to sample a color</string>
+
+    <!-- Export sheet -->
+    <string name="export_sheet_title">Export image</string>
+    <string name="export_resolution_summary">%1$d × %2$d px (%3$s)</string>
+    <string name="export_quality_label">JPEG quality</string>
+    <string name="export_save_gallery">Save</string>
+    <string name="export_share">Share</string>
+    <string name="export_share_chooser_title">Share PostCraft image</string>
+    <string name="export_saved_success">Saved to Pictures/PostCraft</string>
+    <string name="export_failed">Export failed. Please try again.</string>
+    <string name="storage_permission_denied">Storage permission is required on Android 9 and below to save to Gallery.</string>
+
+    <!-- Permissions & errors -->
+    <string name="camera_permission_denied">Camera permission is needed to take a photo.</string>
+    <string name="photo_load_failed">Could not load the selected photo.</string>
+</resources>
