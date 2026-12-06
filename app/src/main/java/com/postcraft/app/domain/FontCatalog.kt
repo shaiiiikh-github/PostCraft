@@ -70,7 +70,9 @@ object FontCatalog {
             targetWeight = 400,
             isItalic = true
         ),
-        FontSpec("handwritten", "Handwritten", "Caveat Bold", R.font.caveat_bold, targetWeight = 700)
+        FontSpec("handwritten", "Handwritten", "Caveat Bold", R.font.caveat_bold, targetWeight = 700),
+        FontSpec("dot", "Dot", "Doto Bold", R.font.doto_bold, targetWeight = 700, defaultLetterSpacingEm = 0.04f),
+        FontSpec("pixel_dot", "Pixel Dot", "DotGothic16", R.font.dotgothic16_regular, targetWeight = 400)
     )
 
     private val byId = entries.associateBy { it.id }

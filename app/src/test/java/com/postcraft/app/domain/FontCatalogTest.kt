@@ -7,11 +7,13 @@ import org.junit.Test
 class FontCatalogTest {
 
     @Test
-    fun `font catalog has 10 unique OFL entries including light default`() {
-        assertEquals(10, FontCatalog.entries.size)
+    fun `font catalog has 12 unique OFL entries including light default and dot fonts`() {
+        assertEquals(12, FontCatalog.entries.size)
         val ids = FontCatalog.entries.map { it.id }
         assertEquals(ids.size, ids.distinct().size)
         assertTrue(FontCatalog.entries.all { it.licenseName.contains("Open Font License") })
+        assertEquals("Doto Bold", FontCatalog.findById("dot").familyDisplayName)
+        assertEquals("DotGothic16", FontCatalog.findById("pixel_dot").familyDisplayName)
 
         val light = FontCatalog.findById(FontCatalog.DEFAULT_FONT_ID)
         assertEquals("light", light.id)
