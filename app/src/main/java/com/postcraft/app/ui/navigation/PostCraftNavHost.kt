@@ -7,6 +7,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -29,12 +30,24 @@ private object Routes {
 
 @Composable
 fun PostCraftNavHost(
+    pendingSharedImageUri: Uri? = null,
+    onSharedImageConsumed: () -> Unit = {},
     editorViewModel: EditorViewModel = viewModel()
 ) {
     val navController = rememberNavController()
     val context = LocalContext.current
     var pendingCameraUri by remember { mutableStateOf<Uri?>(null) }
     var navigateAfterPick by remember { mutableStateOf(false) }
+
+    LaunchedEffect(pendingSharedImageUri) {
+        if (pendingSharedImageUri != null) {
+            editorViewModel.startWithSharedPhoto(pendingSharedImageUri)
+            navController.navigate(Routes.EDITOR) {
+                launchSingleTop = true
+            }
+            onSharedImageConsumed()
+        }
+    }
 
     val photoPickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.PickVisualMedia()

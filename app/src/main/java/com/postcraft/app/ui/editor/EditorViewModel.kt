@@ -83,6 +83,16 @@ class EditorViewModel(
         dispatch(EditorAction.ReplaceState(state, clearHistory = true))
     }
 
+    fun startWithSharedPhoto(sourceUri: Uri) {
+        val app = getApplication<Application>()
+        viewModelScope.launch {
+            _isLoadingPhoto.value = true
+            val persisted = ImageDecoderHelper.persistSharedImageUri(app, sourceUri)
+            _isLoadingPhoto.value = false
+            startWithPhoto(persisted ?: sourceUri)
+        }
+    }
+
     fun setPhoto(uri: Uri) {
         dispatch(EditorAction.SetBackground(BackgroundSource.Photo(uriString = uri.toString())))
     }

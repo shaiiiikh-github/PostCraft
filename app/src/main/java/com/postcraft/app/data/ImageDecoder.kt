@@ -10,11 +10,30 @@ import android.os.Build
 import androidx.exifinterface.media.ExifInterface
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import java.io.File
 import kotlin.math.max
 import kotlin.math.roundToInt
 
 object ImageDecoderHelper {
     private const val MAX_DECODE_EDGE_PX = 2160
+
+    suspend fun persistSharedImageUri(
+        context: Context,
+        sourceUri: Uri
+    ): Uri? = withContext(Dispatchers.IO) {
+        runCatching {
+            val dir = File(context.filesDir, "shared_imports").apply { mkdirs() }
+            dir.listFiles()?.forEach { it.delete() }
+            val dest = File(dir, "shared_${System.currentTimeMillis()}.img")
+            val copied = context.contentResolver.openInputStream(sourceUri)?.use { input ->
+                dest.outputStream().use { output ->
+                    input.copyTo(output)
+                }
+                true
+            } ?: false
+            if (copied && dest.length() > 0L) Uri.fromFile(dest) else null
+        }.getOrNull()
+    }
 
     suspend fun loadDownsampledBitmap(
         context: Context,
@@ -23,7 +42,11 @@ object ImageDecoderHelper {
     ): Bitmap? = withContext(Dispatchers.IO) {
         runCatching {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                val source = AndroidImageDecoder.createSource(context.contentResolver, uri)
+                val source = if (uri.scheme == "file" && uri.path != null) {
+                    AndroidImageDecoder.createSource(File(uri.path!!))
+                } else {
+                    AndroidImageDecoder.createSource(context.contentResolver, uri)
+                }
                 AndroidImageDecoder.decodeBitmap(source) { decoder, info, _ ->
                     decoder.allocator = AndroidImageDecoder.ALLOCATOR_SOFTWARE
                     val width = info.size.width
