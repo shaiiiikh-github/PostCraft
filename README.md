@@ -3,7 +3,7 @@
 An offline-first native Android app (Kotlin, Jetpack Compose, Material 3) for turning photos or backdrops into Instagram-ready posts, stories, and reels with transparent overlays, multi-layer styled text, bundled OFL Google Fonts, color tools, and pixel-accurate WYSIWYG export.
 
 ## Key Features
-- **Photo & Backdrops**: Android Photo Picker (`PickVisualMedia`, no storage permission required), direct **Share to PostCraft** from Gallery/Photos (`ACTION_SEND`), optional camera capture, center-crop pinch-to-zoom and drag-to-pan framing, plus built-in gradient and solid backdrops.
+- **Photo & Backdrops**: Android Photo Picker (`PickVisualMedia`, no storage permission required), direct **Share / Open With** into PostCraft from other apps (`ACTION_SEND`, `ACTION_SEND_MULTIPLE`, `ACTION_VIEW`, `ACTION_EDIT`), optional camera capture, center-crop pinch-to-zoom and drag-to-pan framing, plus built-in gradient and solid backdrops.
 - **Overlays**: None / Black / White / Custom Color overlay modes, live `0–100%` opacity slider (defaults to Black 75%), and optional top-to-bottom gradient fade.
 - **Multi-Layer Text**: Add, duplicate, reorder, and delete multiple text layers; drag, pinch-scale, and two-finger rotate with Instagram-style snap grid & haptic ticks; double-tap to edit inline; per-layer alignment, uppercase toggle, size, letter spacing, line height, opacity, and effects (Shadow, Outline, Highlight Pill, Neon Glow).
 - **Instagram-Style Font Strip**: Horizontal scrollable font picker previewing each style in its own bundled OFL typeface (`FontCatalog.kt`).
@@ -56,5 +56,8 @@ All bundled fonts live in `app/src/main/res/font/` and are licensed under the **
 | Neon | Tilt Neon (Regular) | `tilt_neon_regular.ttf` | SIL Open Font License 1.1 |
 | Editorial | Playfair Display (Italic) | `playfair_display_italic.ttf` | SIL Open Font License 1.1 |
 | Handwritten | Caveat (Bold, wght 700) | `caveat_bold.ttf` | SIL Open Font License 1.1 |
+| Marker | Gochi Hand (Regular) | `gochi_hand_regular.ttf` | SIL Open Font License 1.1 |
+| Indie | Gloria Hallelujah (Regular) | `gloria_hallelujah_regular.ttf` | SIL Open Font License 1.1 |
+| Casual | Indie Flower (Regular) | `indie_flower_regular.ttf` | SIL Open Font License 1.1 |
 | Dot | Doto (Bold, wght 700) | `doto_bold.ttf` | SIL Open Font License 1.1 |
 | Pixel Dot | DotGothic16 (Regular) | `dotgothic16_regular.ttf` | SIL Open Font License 1.1 |
