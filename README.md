@@ -12,34 +12,44 @@ An offline-first native Android app (Kotlin, Jetpack Compose, Material 3) for tu
 - **WYSIWYG Export & Share**: Shared `PostCraftRenderer` drives both live preview and full-resolution export (`JPEG`/`PNG`), saving to `Pictures/PostCraft` via `MediaStore` or sharing via `FileProvider`.
 
 ## Architecture
-- `domain/`: Immutable `EditorState`, `EditorReducer` (bounded undo/redo), `AspectRatioPreset` & `RatioRefitMath`, `FontCatalog`, `SamplePresets`.
-- `data/`: `PostCraftRenderer` (shared `android.graphics.Canvas` + `StaticLayout` WYSIWYG renderer), `ImageDecoderHelper` (EXIF-aware downsampling), `FontTypefaceCache`, `ExportRepository`.
-- `ui/`: Material 3 Dark/Light theme, `StartScreen`, `EditorScreen`, `EditorViewModel` (with `SavedStateHandle` JSON persistence), contextual tool panels, HSV picker, and eyedropper loupe.
-- `util/`: `GeometryUtils`, `ColorUtils`.
+- `core/`: Shared pure-Kotlin domain models (`EditorState`, `EditorReducer`, `AspectRatioPreset`, `RatioRefitMath`, `SharedFontCatalog`, `SamplePresets`), JSON serializer (`EditorStateSerializer`), `ColorUtils`, `AlignmentSnapHelper`, and `PhotoCropMath`.
+- `app/`: Android app (`com.postcraft.app`) — Material 3 Dark/Light UI, Photo Picker / Camera / Share Target, `PostCraftRenderer` (`android.graphics.Canvas`), `MediaStore` export, and `FileProvider` sharing.
+- `desktop/`: Windows Desktop studio (`com.postcraft.desktop`) — Compose Multiplatform + Skia (`DesktopPostCraftRenderer`), drag-and-drop & Windows file picker, mouse zoom/pan/snap, and full-res export to `Pictures/PostCraft`.
 
 ## Requirements
 - Android Studio Ladybug+ / JDK 17
 - Android SDK `compileSdk = 36`, `targetSdk = 36`, `minSdk = 26`
 
 ## Build, Test & Run
-```bash
-# Run JVM unit tests
-./gradlew testDebugUnitTest
 
-# Compile Android instrumentation UI tests
-./gradlew compileDebugAndroidTestKotlin
+### Android
+```bash
+# Run Android JVM unit tests
+./gradlew :app:testDebugUnitTest
 
 # Run Android Lint
-./gradlew lintDebug
+./gradlew :app:lintDebug
 
-# Build debug APK
-./gradlew assembleDebug
+# Build debug / release APKs
+./gradlew :app:assembleDebug
+./gradlew :app:assembleRelease
 
-# Install on a connected device or running emulator
-./gradlew installDebug
+# Install on a connected phone or emulator
+./gradlew :app:installDebug
 ```
 
-On Windows PowerShell, replace `./gradlew` with `.\gradlew.bat`.
+### Windows Desktop
+```powershell
+# Run PostCraft Studio directly on Windows
+.\gradlew.bat :desktop:run
+
+# Run Desktop renderer & export tests
+.\gradlew.bat :desktop:test
+
+# Build standalone portable PostCraft.exe bundle
+.\gradlew.bat :desktop:createDistributable -x downloadWix
+# Output: desktop\build\compose\binaries\main\app\PostCraft\PostCraft.exe
+```
 
 ## Bundled Fonts & Licenses
 All bundled fonts live in `app/src/main/res/font/` and are licensed under the **SIL Open Font License 1.1 (OFL-1.1)** from [Google Fonts](https://github.com/google/fonts):
