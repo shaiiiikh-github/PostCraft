@@ -61,8 +61,9 @@ fun AlignmentGridOverlay(
             }
 
             // Margin & center alignment guides
+            val snappedX = guides.snappedX
             AlignmentSnapHelper.xTargets.forEach { normX ->
-                val isSnapped = guides.snappedX != null && abs(guides.snappedX - normX) < 0.001f
+                val isSnapped = snappedX != null && abs(snappedX - normX) < 0.001f
                 val x = size.width * (0.5f + normX)
                 drawLine(
                     color = if (isSnapped) activeSnapColor else subtleGridColor,
@@ -73,8 +74,9 @@ fun AlignmentGridOverlay(
                 )
             }
 
+            val snappedY = guides.snappedY
             AlignmentSnapHelper.yTargets.forEach { normY ->
-                val isSnapped = guides.snappedY != null && abs(guides.snappedY - normY) < 0.001f
+                val isSnapped = snappedY != null && abs(snappedY - normY) < 0.001f
                 val y = size.height * (0.5f + normY)
                 drawLine(
                     color = if (isSnapped) activeSnapColor else subtleGridColor,

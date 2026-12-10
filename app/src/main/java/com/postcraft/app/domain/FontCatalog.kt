@@ -17,66 +17,43 @@ data class FontSpec(
 )
 
 /**
- * Single data-driven registry for all bundled OFL fonts.
- * Adding a new font requires dropping a .ttf into res/font/ and adding one entry below.
+ * Android resource mapping backed by [SharedFontCatalog].
  */
 object FontCatalog {
-    const val DEFAULT_FONT_ID = "light"
+    const val DEFAULT_FONT_ID = SharedFontCatalog.DEFAULT_FONT_ID
 
-    val entries: List<FontSpec> = listOf(
-        FontSpec("classic", "Classic", "Inter Bold", R.font.inter_bold, targetWeight = 700),
-        FontSpec("modern", "Modern", "Poppins SemiBold", R.font.poppins_semibold, targetWeight = 600),
-        FontSpec(
-            id = "light",
-            stripLabel = "Light",
-            familyDisplayName = "Josefin Sans Light",
-            resId = R.font.josefin_sans_light,
-            targetWeight = 300,
-            defaultUppercase = true,
-            defaultLetterSpacingEm = 0.14f
-        ),
-        FontSpec(
-            id = "strong",
-            stripLabel = "Strong",
-            familyDisplayName = "Bebas Neue",
-            resId = R.font.bebas_neue_regular,
-            targetWeight = 400,
-            defaultUppercase = true,
-            defaultLetterSpacingEm = 0.05f
-        ),
-        FontSpec(
-            id = "squeeze",
-            stripLabel = "Squeeze",
-            familyDisplayName = "Oswald Bold",
-            resId = R.font.oswald_bold,
-            targetWeight = 700,
-            defaultUppercase = true
-        ),
-        FontSpec("decor", "Decor", "Pacifico", R.font.pacifico_regular, targetWeight = 400),
-        FontSpec("typewriter", "Typewriter", "Courier Prime", R.font.courier_prime_regular, targetWeight = 400),
-        FontSpec(
-            id = "neon",
-            stripLabel = "Neon",
-            familyDisplayName = "Tilt Neon",
-            resId = R.font.tilt_neon_regular,
-            targetWeight = 400,
-            recommendsNeonGlow = true
-        ),
-        FontSpec(
-            id = "editorial",
-            stripLabel = "Editorial",
-            familyDisplayName = "Playfair Display Italic",
-            resId = R.font.playfair_display_italic,
-            targetWeight = 400,
-            isItalic = true
-        ),
-        FontSpec("handwritten", "Handwritten", "Caveat Bold", R.font.caveat_bold, targetWeight = 700),
-        FontSpec("marker", "Marker", "Gochi Hand", R.font.gochi_hand_regular, targetWeight = 400, defaultLetterSpacingEm = 0.03f),
-        FontSpec("indie", "Indie", "Gloria Hallelujah", R.font.gloria_hallelujah_regular, targetWeight = 400, defaultLetterSpacingEm = 0.03f),
-        FontSpec("casual", "Casual", "Indie Flower", R.font.indie_flower_regular, targetWeight = 400, defaultLetterSpacingEm = 0.03f),
-        FontSpec("dot", "Dot", "Doto Bold", R.font.doto_bold, targetWeight = 700, defaultLetterSpacingEm = 0.04f),
-        FontSpec("pixel_dot", "Pixel Dot", "DotGothic16", R.font.dotgothic16_regular, targetWeight = 400)
+    private val resIdByFontId: Map<String, Int> = mapOf(
+        "classic" to R.font.inter_bold,
+        "modern" to R.font.poppins_semibold,
+        "light" to R.font.josefin_sans_light,
+        "strong" to R.font.bebas_neue_regular,
+        "squeeze" to R.font.oswald_bold,
+        "decor" to R.font.pacifico_regular,
+        "typewriter" to R.font.courier_prime_regular,
+        "neon" to R.font.tilt_neon_regular,
+        "editorial" to R.font.playfair_display_italic,
+        "handwritten" to R.font.caveat_bold,
+        "marker" to R.font.gochi_hand_regular,
+        "indie" to R.font.gloria_hallelujah_regular,
+        "casual" to R.font.indie_flower_regular,
+        "dot" to R.font.doto_bold,
+        "pixel_dot" to R.font.dotgothic16_regular
     )
+
+    val entries: List<FontSpec> = SharedFontCatalog.entries.map { shared ->
+        FontSpec(
+            id = shared.id,
+            stripLabel = shared.stripLabel,
+            familyDisplayName = shared.familyDisplayName,
+            resId = resIdByFontId.getValue(shared.id),
+            targetWeight = shared.targetWeight,
+            isItalic = shared.isItalic,
+            defaultUppercase = shared.defaultUppercase,
+            defaultLetterSpacingEm = shared.defaultLetterSpacingEm,
+            recommendsNeonGlow = shared.recommendsNeonGlow,
+            licenseName = shared.licenseName
+        )
+    }
 
     private val byId = entries.associateBy { it.id }
 
