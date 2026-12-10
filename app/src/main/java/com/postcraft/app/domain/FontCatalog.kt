@@ -71,6 +71,9 @@ object FontCatalog {
             isItalic = true
         ),
         FontSpec("handwritten", "Handwritten", "Caveat Bold", R.font.caveat_bold, targetWeight = 700),
+        FontSpec("marker", "Marker", "Gochi Hand", R.font.gochi_hand_regular, targetWeight = 400, defaultLetterSpacingEm = 0.03f),
+        FontSpec("indie", "Indie", "Gloria Hallelujah", R.font.gloria_hallelujah_regular, targetWeight = 400, defaultLetterSpacingEm = 0.03f),
+        FontSpec("casual", "Casual", "Indie Flower", R.font.indie_flower_regular, targetWeight = 400, defaultLetterSpacingEm = 0.03f),
         FontSpec("dot", "Dot", "Doto Bold", R.font.doto_bold, targetWeight = 700, defaultLetterSpacingEm = 0.04f),
         FontSpec("pixel_dot", "Pixel Dot", "DotGothic16", R.font.dotgothic16_regular, targetWeight = 400)
     )

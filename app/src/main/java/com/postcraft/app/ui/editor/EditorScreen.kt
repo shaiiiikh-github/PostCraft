@@ -602,6 +602,8 @@ fun EditorScreen(
                                         ) { layer ->
                                             layer.copy(
                                                 fontId = spec.id,
+                                                uppercase = spec.defaultUppercase,
+                                                letterSpacingEm = spec.defaultLetterSpacingEm,
                                                 effect = if (spec.recommendsNeonGlow && layer.effect == TextEffect.NONE) {
                                                     TextEffect.NEON_GLOW
                                                 } else if (!spec.recommendsNeonGlow && layer.effect == TextEffect.NEON_GLOW) {
