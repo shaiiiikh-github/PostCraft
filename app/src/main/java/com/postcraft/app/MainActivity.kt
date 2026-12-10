@@ -9,9 +9,9 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.core.content.IntentCompat
 import com.postcraft.app.ui.navigation.PostCraftNavHost
 import com.postcraft.app.ui.theme.PostCraftTheme
+import com.postcraft.app.util.ShareIntentHelper
 
 class MainActivity : ComponentActivity() {
     private var pendingSharedImageUri by mutableStateOf<Uri?>(null)
@@ -20,7 +20,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         if (savedInstanceState == null) {
-            pendingSharedImageUri = extractSharedImageUri(intent)
+            pendingSharedImageUri = ShareIntentHelper.extractImageUri(intent, contentResolver)
         }
         setContent {
             PostCraftTheme {
@@ -35,20 +35,8 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        extractSharedImageUri(intent)?.let { uri ->
+        ShareIntentHelper.extractImageUri(intent, contentResolver)?.let { uri ->
             pendingSharedImageUri = uri
         }
-    }
-
-    private fun extractSharedImageUri(intent: Intent?): Uri? {
-        if (intent?.action != Intent.ACTION_SEND) return null
-        if (intent.type?.startsWith("image/") != true) return null
-        val streamUri = IntentCompat.getParcelableExtra(
-            intent,
-            Intent.EXTRA_STREAM,
-            Uri::class.java
-        )
-        if (streamUri != null) return streamUri
-        return intent.clipData?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.uri
     }
 }

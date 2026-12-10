@@ -43,6 +43,7 @@ fun PostCraftNavHost(
         if (pendingSharedImageUri != null) {
             editorViewModel.startWithSharedPhoto(pendingSharedImageUri)
             navController.navigate(Routes.EDITOR) {
+                popUpTo(Routes.START) { inclusive = false }
                 launchSingleTop = true
             }
             onSharedImageConsumed()
