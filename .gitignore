@@ -6,6 +6,8 @@
 .DS_Store
 /build
 /app/build
+/core/build
+/desktop/build
 /captures
 .externalNativeBuild
 .cxx
@@ -13,3 +15,6 @@
 *.keystore
 keystore.properties
 commit_and_push.ps1
+commit_and_push.py
+PostCraft.exe
+PostCraft-Windows/

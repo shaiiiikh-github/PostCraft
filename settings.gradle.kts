@@ -20,4 +20,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "PostCraft"
-include(":app")
+include(":core", ":app", ":desktop")
