@@ -71,3 +71,7 @@ All bundled fonts live in `app/src/main/res/font/` and are licensed under the **
 | Casual | Indie Flower (Regular) | `indie_flower_regular.ttf` | SIL Open Font License 1.1 |
 | Dot | Doto (Bold, wght 700) | `doto_bold.ttf` | SIL Open Font License 1.1 |
 | Pixel Dot | DotGothic16 (Regular) | `dotgothic16_regular.ttf` | SIL Open Font License 1.1 |
+| Sketch | Give You Glory (Regular) | `give_you_glory_regular.ttf` | SIL Open Font License 1.1 |
+| Tall Hand | Amatic SC (Bold, wght 700) | `amatic_sc_bold.ttf` | SIL Open Font License 1.1 |
+| Dry Brush | East Sea Dokdo (Regular) | `east_sea_dokdo_regular.ttf` | SIL Open Font License 1.1 |
+| Street Brush | Sedgwick Ave Display (Regular) | `sedgwick_ave_display_regular.ttf` | SIL Open Font License 1.1 |
