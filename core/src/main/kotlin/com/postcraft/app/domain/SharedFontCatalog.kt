@@ -105,6 +105,42 @@ object SharedFontCatalog {
             familyDisplayName = "DotGothic16",
             ttfFileName = "dotgothic16_regular.ttf",
             targetWeight = 400
+        ),
+        SharedFontSpec(
+            id = "sketch",
+            stripLabel = "Sketch",
+            familyDisplayName = "Give You Glory",
+            ttfFileName = "give_you_glory_regular.ttf",
+            targetWeight = 400,
+            defaultUppercase = true,
+            defaultLetterSpacingEm = 0.08f
+        ),
+        SharedFontSpec(
+            id = "tall_hand",
+            stripLabel = "Tall Hand",
+            familyDisplayName = "Amatic SC Bold",
+            ttfFileName = "amatic_sc_bold.ttf",
+            targetWeight = 700,
+            defaultUppercase = true,
+            defaultLetterSpacingEm = 0.06f
+        ),
+        SharedFontSpec(
+            id = "dry_brush",
+            stripLabel = "Dry Brush",
+            familyDisplayName = "East Sea Dokdo",
+            ttfFileName = "east_sea_dokdo_regular.ttf",
+            targetWeight = 400,
+            defaultUppercase = true,
+            defaultLetterSpacingEm = 0.04f
+        ),
+        SharedFontSpec(
+            id = "street_brush",
+            stripLabel = "Street Brush",
+            familyDisplayName = "Sedgwick Ave Display",
+            ttfFileName = "sedgwick_ave_display_regular.ttf",
+            targetWeight = 400,
+            defaultUppercase = true,
+            defaultLetterSpacingEm = 0.04f
         )
     )
 

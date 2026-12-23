@@ -37,7 +37,11 @@ object FontCatalog {
         "indie" to R.font.gloria_hallelujah_regular,
         "casual" to R.font.indie_flower_regular,
         "dot" to R.font.doto_bold,
-        "pixel_dot" to R.font.dotgothic16_regular
+        "pixel_dot" to R.font.dotgothic16_regular,
+        "sketch" to R.font.give_you_glory_regular,
+        "tall_hand" to R.font.amatic_sc_bold,
+        "dry_brush" to R.font.east_sea_dokdo_regular,
+        "street_brush" to R.font.sedgwick_ave_display_regular
     )
 
     val entries: List<FontSpec> = SharedFontCatalog.entries.map { shared ->
